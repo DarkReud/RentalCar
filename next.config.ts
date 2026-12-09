@@ -1,9 +1,20 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'ac.goit.global',
+        pathname: '/**',
+      },
+    ],
+    qualities: [75],
+  },
 };
 
 export default nextConfig;
