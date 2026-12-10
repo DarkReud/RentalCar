@@ -9,6 +9,8 @@
   --color-gray: #8d929a;
   --color-accent: #00aad4;
   --color-accent-hover: #0095ba;
+  --color-error: #ec383b;
+  --color-error-light: #ffdfdf;
 
   /* layout */
   --container-width: 1440px;

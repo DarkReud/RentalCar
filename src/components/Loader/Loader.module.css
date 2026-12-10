@@ -6,6 +6,11 @@
   background-color: rgba(245, 245, 245, 0.89);
 }
 
+.page {
+  flex-grow: 1;
+  min-height: calc(100dvh - var(--header-height));
+}
+
 .modal {
   position: sticky;
   top: calc(50vh - 144px);
