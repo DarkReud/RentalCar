@@ -1,0 +1,120 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 268px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--color-badges);
+}
+
+/* soft dark gradient on top of the photo, as in the design */
+.imageWrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 20, 23, 0.5) 2.5%, rgba(18, 20, 23, 0) 41.07%);
+  pointer-events: none;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model {
+  color: var(--color-accent);
+}
+
+.price {
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--color-bg);
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.infoRow li {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* the last item (company name) may be shortened with "…" if the row is too long */
+.infoRow li:last-child {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* vertical dividers between items */
+.infoRow li:not(:last-child)::after {
+  content: '';
+  width: 1px;
+  height: 16px;
+  margin: 0 6px;
+  background-color: var(--color-gray-light);
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-top: auto;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  transition: background-color var(--transition);
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-accent-hover);
+}

@@ -1,0 +1,9 @@
+.main {
+  flex-grow: 1;
+}
+
+.section {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 84px var(--container-padding) 104px;
+}
