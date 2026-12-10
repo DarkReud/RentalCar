@@ -16,7 +16,12 @@ export default function Header() {
   return (
     <header className={css.header}>
       <div className={css.container}>
-        <Link href="/" className={css.logo} aria-label="RentalCar — go to home page">
+        <Link
+          href="/"
+          className={css.logo}
+          aria-label="RentalCar — go to home page"
+          prefetch={false}
+        >
           <Image src="/images/logo.svg" alt="RentalCar" width={102} height={16} />
         </Link>
 
@@ -29,6 +34,7 @@ export default function Header() {
                 <li key={href}>
                   <Link
                     href={href}
+                    prefetch={false}
                     className={isActive ? `${css.navLink} ${css.active}` : css.navLink}
                     aria-current={isActive ? 'page' : undefined}
                   >

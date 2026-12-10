@@ -96,3 +96,50 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- 404 page ----------
+   kept here (not in a CSS module) so Next.js doesn't preload an unused stylesheet on every page */
+
+.not-found-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 84px var(--container-padding) 104px;
+  text-align: center;
+}
+
+.not-found-title {
+  margin-top: 40px;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.not-found-text {
+  width: 351px;
+  margin-top: 16px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.not-found-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 156px;
+  height: 44px;
+  margin-top: 40px;
+  border: 1px solid var(--color-accent);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  transition: border-color var(--transition);
+}
+
+.not-found-button:hover,
+.not-found-button:focus-visible {
+  border-color: var(--color-accent-hover);
+}
