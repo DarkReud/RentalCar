@@ -96,3 +96,13 @@
   width: 16px;
   height: 16px;
 }
+
+@media (max-width: 767px) {
+  .card {
+    padding: 24px 16px;
+  }
+
+  .info {
+    margin-top: 40px;
+  }
+}

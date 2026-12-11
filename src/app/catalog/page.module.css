@@ -7,3 +7,10 @@
   margin: 0 auto;
   padding: 84px var(--container-padding) 104px;
 }
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+}

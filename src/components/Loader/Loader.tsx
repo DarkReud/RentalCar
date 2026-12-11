@@ -24,8 +24,7 @@ export default function Loader({
           <p className={css.description}>
             {description ?? (
               <>
-                Please wait while we fetch the best
-                <br />
+                Please wait while we fetch the best <br />
                 cars for you
               </>
             )}

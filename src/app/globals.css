@@ -14,7 +14,11 @@
 
   /* layout */
   --container-width: 1440px;
-  --container-padding: 120px;
+  /* 120px on 1440px (as in the design); on narrower screens the content keeps
+     its 1200px width as long as possible, then the side gaps shrink to --page-gutter.
+     % is resolved against the full-width parent where the variable is used. */
+  --page-gutter: 16px;
+  --container-padding: max(var(--page-gutter), min(120px, calc((100% - 1200px) / 2)));
   --header-height: 68px;
 
   --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -30,6 +34,7 @@
 
 html {
   height: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -100,6 +105,11 @@ button {
 /* ---------- 404 page ----------
    kept here (not in a CSS module) so Next.js doesn't preload an unused stylesheet on every page */
 
+.not-found-main img {
+  max-width: 100%;
+  height: auto;
+}
+
 .not-found-main {
   flex-grow: 1;
   display: flex;
@@ -118,6 +128,7 @@ button {
 
 .not-found-text {
   width: 351px;
+  max-width: 100%;
   margin-top: 16px;
   font-weight: 500;
   font-size: 16px;
@@ -142,4 +153,10 @@ button {
 .not-found-button:hover,
 .not-found-button:focus-visible {
   border-color: var(--color-accent-hover);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 32px;
+  }
 }

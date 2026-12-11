@@ -133,3 +133,9 @@
   cursor: wait;
   opacity: 0.7;
 }
+
+@media (max-width: 767px) {
+  .card {
+    padding: 24px 16px;
+  }
+}

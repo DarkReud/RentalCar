@@ -8,7 +8,14 @@ interface NoCarsFoundProps {
 export default function NoCarsFound({ onReset }: NoCarsFoundProps) {
   return (
     <div className={css.wrapper}>
-      <Image src="/images/not-found.webp" alt="" width={414} height={388} className={css.image} />
+      <Image
+        src="/images/not-found.webp"
+        alt=""
+        width={414}
+        height={388}
+        loading="eager"
+        className={css.image}
+      />
       <h2 className={css.title}>No cars found</h2>
       <p className={css.text}>
         We couldn’t find any cars that match your current filters. Try changing your search criteria

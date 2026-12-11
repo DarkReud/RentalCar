@@ -1,6 +1,10 @@
 .overlay {
   position: absolute;
-  inset: -43px calc(-1 * var(--container-padding)) 0;
+  top: -43px;
+  bottom: 0;
+  /* full page width, as in the design */
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
   z-index: 5;
   min-height: 420px;
   background-color: rgba(245, 245, 245, 0.89);
@@ -19,6 +23,7 @@
   align-items: center;
   gap: 32px;
   width: 543px;
+  max-width: calc(100% - 2 * var(--page-gutter));
   margin: 60px auto 0;
   padding: 48px 96px;
   border-radius: 16px;
@@ -70,5 +75,22 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .modal {
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  /* the line break is only for the desktop design */
+  .description br {
+    display: none;
   }
 }

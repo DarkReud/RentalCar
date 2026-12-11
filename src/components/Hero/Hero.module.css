@@ -23,6 +23,7 @@
 }
 
 .content {
+  padding: 0 var(--page-gutter);
   position: relative;
   z-index: 1;
   display: flex;
@@ -64,4 +65,28 @@
 .button:hover,
 .button:focus-visible {
   background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 520px;
+    padding-bottom: 40px;
+  }
+
+  .title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 276px;
+    margin-top: 32px;
+  }
 }

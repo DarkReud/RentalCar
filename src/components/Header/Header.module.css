@@ -40,3 +40,9 @@
   color: var(--color-accent);
   text-decoration: underline;
 }
+
+@media (max-width: 767px) {
+  .navList {
+    gap: 20px;
+  }
+}
