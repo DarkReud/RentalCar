@@ -3,6 +3,7 @@ import { Manrope } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import Header from '@/components/Header/Header';
 import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
+import { OPEN_GRAPH_BASE } from '@/lib/seo';
 import './globals.css';
 
 const manrope = Manrope({
@@ -36,9 +37,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Vladyslav Pavlenko', url: 'https://github.com/DarkReud' }],
   creator: 'Vladyslav Pavlenko',
   openGraph: {
-    type: 'website',
-    siteName: 'RentalCar',
-    locale: 'en_US',
+    ...OPEN_GRAPH_BASE,
     url: '/',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, OPEN_GRAPH_BASE } from '@/lib/seo';
 import CatalogClient from './CatalogClient';
 import css from './page.module.css';
 
@@ -11,14 +12,17 @@ export const metadata: Metadata = {
     canonical: '/catalog',
   },
   openGraph: {
+    ...OPEN_GRAPH_BASE,
     url: '/catalog',
     title: 'Car catalog | RentalCar',
     description: DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Car catalog | RentalCar',
     description: DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

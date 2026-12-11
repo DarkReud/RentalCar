@@ -4,6 +4,7 @@ import Image from 'next/image';
 import BookingForm from '@/components/BookingForm/BookingForm';
 import CarDetails from '@/components/CarDetails/CarDetails';
 import { getCar } from '@/lib/getCar';
+import { OPEN_GRAPH_BASE } from '@/lib/seo';
 import css from './page.module.css';
 
 export async function generateMetadata({
@@ -24,6 +25,7 @@ export async function generateMetadata({
       canonical: `/catalog/${car.id}`,
     },
     openGraph: {
+      ...OPEN_GRAPH_BASE,
       url: `/catalog/${car.id}`,
       title: `${title} | RentalCar`,
       description,
