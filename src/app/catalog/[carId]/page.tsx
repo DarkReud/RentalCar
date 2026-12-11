@@ -14,9 +14,27 @@ export async function generateMetadata({
 
   if (!car) return { title: 'Car not found' };
 
+  const title = `${car.brand} ${car.model}, ${car.year}`;
+  const description = `${car.description} Rent for $${car.rentalPrice}/hour in ${car.location.city}.`;
+
   return {
-    title: `${car.brand} ${car.model}, ${car.year}`,
-    description: car.description,
+    title,
+    description,
+    alternates: {
+      canonical: `/catalog/${car.id}`,
+    },
+    openGraph: {
+      url: `/catalog/${car.id}`,
+      title: `${title} | RentalCar`,
+      description,
+      images: [{ url: car.img, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | RentalCar`,
+      description,
+      images: [car.img],
+    },
   };
 }
 

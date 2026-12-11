@@ -9,7 +9,7 @@ import type {
 } from '@/types/car';
 
 // the backend allows at most 12 cars per page
-export const CARS_PER_PAGE = 12;
+const CARS_PER_PAGE = 12;
 
 const api = axios.create({
   baseURL: 'https://car-rental-api.goit.study',

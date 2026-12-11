@@ -2,9 +2,24 @@ import type { Metadata } from 'next';
 import CatalogClient from './CatalogClient';
 import css from './page.module.css';
 
+const DESCRIPTION = 'Browse available rental cars and filter them by brand, price and mileage.';
+
 export const metadata: Metadata = {
   title: 'Catalog',
-  description: 'Browse available rental cars and filter them by brand, price and mileage.',
+  description: DESCRIPTION,
+  alternates: {
+    canonical: '/catalog',
+  },
+  openGraph: {
+    url: '/catalog',
+    title: 'Car catalog | RentalCar',
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Car catalog | RentalCar',
+    description: DESCRIPTION,
+  },
 };
 
 export default function CatalogPage() {

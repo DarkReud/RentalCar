@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import Header from '@/components/Header/Header';
@@ -11,12 +11,47 @@ const manrope = Manrope({
   display: 'swap',
 });
 
+const SITE_URL = 'https://rental-car-phi-nine.vercel.app';
+const SITE_TITLE = 'RentalCar — Find your perfect rental car';
+const SITE_DESCRIPTION =
+  'Reliable and budget-friendly car rentals for any journey. Browse the catalog, filter cars by brand, price and mileage, and book your car online.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'RentalCar — Find your perfect rental car',
+    default: SITE_TITLE,
     template: '%s | RentalCar',
   },
-  description: 'Reliable and budget-friendly car rentals for any journey.',
+  description: SITE_DESCRIPTION,
+  applicationName: 'RentalCar',
+  keywords: [
+    'RentalCar',
+    'car rental',
+    'rent a car',
+    'car hire',
+    'car catalog',
+    'book a car',
+    'Ukraine',
+  ],
+  authors: [{ name: 'Vladyslav Pavlenko', url: 'https://github.com/DarkReud' }],
+  creator: 'Vladyslav Pavlenko',
+  openGraph: {
+    type: 'website',
+    siteName: 'RentalCar',
+    locale: 'en_US',
+    url: '/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#00aad4',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

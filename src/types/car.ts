@@ -1,4 +1,4 @@
-export interface CarLocation {
+interface CarLocation {
   country: string;
   city: string;
   address: string;
