@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  useState,
-  useSyncExternalStore,
-  type ChangeEvent,
-  type FocusEvent,
-  type FormEvent,
-} from 'react';
+import { useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { FiAlertCircle } from 'react-icons/fi';
 import { createBookingRequest } from '@/lib/api';
@@ -65,11 +59,8 @@ export default function BookingForm({ carId }: BookingFormProps) {
     const { name, value } = event.target;
     const nextValues = { ...values, [name]: value };
     setValues(nextValues);
+    // after the first submit, errors update while typing
     if (isSubmitted) setErrors(validate(nextValues));
-  };
-
-  const handleBlur = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    if (isSubmitted || event.target.value) setErrors(validate(values));
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -117,7 +108,6 @@ export default function BookingForm({ carId }: BookingFormProps) {
               autoComplete="name"
               value={values.name}
               onChange={handleChange}
-              onBlur={handleBlur}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'booking-name-error' : undefined}
               aria-label="Name"
@@ -146,7 +136,6 @@ export default function BookingForm({ carId }: BookingFormProps) {
               autoComplete="email"
               value={values.email}
               onChange={handleChange}
-              onBlur={handleBlur}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'booking-email-error' : undefined}
               aria-label="Email"
@@ -174,7 +163,6 @@ export default function BookingForm({ carId }: BookingFormProps) {
               aria-label="Comment"
               value={values.comment}
               onChange={handleChange}
-              onBlur={handleBlur}
               aria-invalid={Boolean(errors.comment)}
               aria-describedby={errors.comment ? 'booking-comment-error' : undefined}
               required
